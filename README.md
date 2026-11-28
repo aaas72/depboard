@@ -58,15 +58,16 @@ npx depboard ~/work ~/clients      # several folders, one matrix
 npx depboard ~/projects --summary  # print the findings and exit
 ```
 
-| Option            | What it does                                       |
-| ----------------- | -------------------------------------------------- |
-| `--port <n>`      | Port to listen on (default: a random free port)    |
-| `--no-open`       | Print the link instead of opening the browser      |
-| `--summary`       | Print the findings and exit: no server, no browser |
-| `--depth <n>`     | How deep to look for projects (default: 6)         |
-| `-y`, `--yes`     | Skip confirmations                                 |
-| `--debug`         | Verbose logs on stderr                             |
-| `-v`, `--version` | Print the version                                  |
+| Option            | What it does                                             |
+| ----------------- | -------------------------------------------------------- |
+| `--port <n>`      | Port to listen on (default: a random free port)          |
+| `--no-open`       | Print the link instead of opening the browser            |
+| `--summary`       | Print the findings and exit: no server, no browser       |
+| `--json`          | Print structured, machine-readable scan results and exit |
+| `--depth <n>`     | How deep to look for projects (default: 6)               |
+| `-y`, `--yes`     | Skip confirmations                                       |
+| `--debug`         | Verbose logs on stderr                                   |
+| `-v`, `--version` | Print the version                                        |
 
 New here? Start with [Getting started](https://github.com/aaas72/depboard/blob/main/docs/guide/getting-started.md) and
 [Reading the matrix](https://github.com/aaas72/depboard/blob/main/docs/guide/reading-the-matrix.md).
@@ -125,8 +126,9 @@ against every project, with the findings on top (screen 2 under [Screens](#scree
 
 - **Click a finding** to narrow the matrix to that package and the projects involved.
 - **Select a cell** to see its versions, every known advisory, and the exact update command.
-- **Press Update** to run that command in that one project (npm projects; a major update asks
-  first). The output streams live, and the matrix refreshes when it's done.
+- **Press Update** to run that command in that one standalone project — npm, pnpm, yarn, or bun (a
+  major update asks first; monorepo updates are still [planned](#features)). The output streams
+  live, and the matrix refreshes when it's done.
 
 ### 5. Stop it
 
@@ -210,9 +212,12 @@ Every screen of DepBoard, in the order you meet them. Click an image to see it f
 - **Monorepos as one project:** npm, yarn, bun, and pnpm workspaces show as one column, with each
   package's version in the details.
 - **Works everywhere:** Windows, macOS, and Linux; projects managed by npm, pnpm, yarn, and bun.
+- **Update from the browser, any manager:** standalone npm, pnpm, yarn, and bun projects all support
+  one-click updates with the exact command shown first.
+- **Machine-readable output:** `--json` prints structured scan results for scripts and CI.
 
 **Planned:** exact versions from lock files for projects that were never installed, transitive
-vulnerabilities, and updates for pnpm, yarn, bun, and inside monorepos. See the [roadmap](https://github.com/aaas72/depboard/blob/main/docs/roadmap.md).
+vulnerabilities, and updates inside monorepos. See the [roadmap](https://github.com/aaas72/depboard/blob/main/docs/roadmap.md).
 
 ## Why DepBoard?
 

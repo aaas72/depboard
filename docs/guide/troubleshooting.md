@@ -41,10 +41,11 @@ are left out. When its packages use one dependency at different versions, the ce
 at-risk one and the details panel lists each package's version. Updating from DepBoard inside a
 monorepo comes in a later version.
 
-## Why can't I update a pnpm, yarn, or bun project?
+## Why can't I update a project inside a monorepo?
 
-DepBoard updates npm projects only for now, and shows you the command for the others. See
-[Updating packages](updating.md).
+DepBoard updates standalone npm, pnpm, yarn, and bun projects directly. A monorepo shows as one
+project, but updating from DepBoard inside it comes in a later version — for now, copy the shown
+command and run it in the right package yourself. See [Updating packages](updating.md).
 
 ## Does DepBoard upload my code?
 
