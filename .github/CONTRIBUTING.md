@@ -109,8 +109,9 @@ The [architecture overview](../docs/architecture.md) explains how the pieces fit
 2. **Work in small steps:** a type in `shared`, then the service, then the route, then the UI. Each
    step testable on its own.
 3. **Write tests with the code,** not after it. A bug fix starts with a test that fails.
-4. **Verify locally before pushing:** run `pnpm lint && pnpm typecheck && pnpm test` (or
-   `pnpm ci:quick`, or `pnpm ci:local` with Docker).
+4. **Verify locally before pushing:** run `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test`
+   (or `pnpm ci:quick`, or `pnpm ci:local` with Docker). AppVeyor runs `pnpm format:check` before
+   linting, so unformatted files fail CI even when lint, typecheck, and tests pass locally.
 5. **Add a changeset** if users will notice the change: `pnpm changeset`. Write it for users, not
    for the code: "The matrix now shows …", not "refactor MatrixRow".
 6. **Open a pull request against `main`:** fill in every section of the pull request template, link
@@ -141,7 +142,7 @@ Node 20 runtime smoke test), and `@aaas72` is requested for review.
 A pull request can merge when:
 
 - [ ] AppVeyor CI is green on Linux, Windows, and macOS.
-- [ ] `pnpm lint` passes with **zero warnings** and `pnpm typecheck` passes.
+- [ ] `pnpm format:check` passes, and `pnpm lint` passes with **zero warnings** and `pnpm typecheck` passes.
 - [ ] New behavior and its edge cases are tested; no test is skipped to make CI pass.
 - [ ] The performance budget still holds (`pnpm perf`), or the PR explains why not.
 - [ ] Server changes keep every control in the [security model](../docs/security-model.md) and tick its
