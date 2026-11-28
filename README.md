@@ -257,7 +257,8 @@ displays it. The [architecture](https://github.com/aaas72/depboard/blob/main/doc
 - **Using DepBoard:** [getting started](https://github.com/aaas72/depboard/blob/main/docs/guide/getting-started.md) ·
   [reading the matrix](https://github.com/aaas72/depboard/blob/main/docs/guide/reading-the-matrix.md) · [updating](https://github.com/aaas72/depboard/blob/main/docs/guide/updating.md) ·
   [command line](https://github.com/aaas72/depboard/blob/main/docs/guide/cli.md) · [troubleshooting](https://github.com/aaas72/depboard/blob/main/docs/guide/troubleshooting.md)
-- **Contributing:** [contributing guide](https://github.com/aaas72/depboard/blob/main/.github/CONTRIBUTING.md) · [architecture](https://github.com/aaas72/depboard/blob/main/docs/architecture.md) ·
+- **Contributing:** [get involved in 5 minutes](https://github.com/aaas72/depboard/blob/main/docs/get-involved.md) ·
+  [contributing guide](https://github.com/aaas72/depboard/blob/main/.github/CONTRIBUTING.md) · [architecture](https://github.com/aaas72/depboard/blob/main/docs/architecture.md) ·
   [security model](https://github.com/aaas72/depboard/blob/main/docs/security-model.md) · [UI guidelines](https://github.com/aaas72/depboard/blob/main/docs/ui-guidelines.md) ·
   [decision records](https://github.com/aaas72/depboard/tree/main/docs/adr)
 - **Project:** [roadmap](https://github.com/aaas72/depboard/blob/main/docs/roadmap.md) · [changelog](https://github.com/aaas72/depboard/blob/main/packages/cli/CHANGELOG.md) ·
@@ -265,7 +266,8 @@ displays it. The [architecture](https://github.com/aaas72/depboard/blob/main/doc
 
 ## Contributing
 
-Issues and pull requests are welcome. Browse
+New here? [Get involved in 5 minutes](docs/get-involved.md) walks through starring, forking, and
+picking a first issue. Issues and pull requests are welcome. Browse
 [`good first issue`](https://github.com/aaas72/depboard/labels/good%20first%20issue) and
 [`help wanted`](https://github.com/aaas72/depboard/labels/help%20wanted), comment on the issue you'd
 like to take, and wait for it to be assigned before starting. The
