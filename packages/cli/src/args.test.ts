@@ -28,6 +28,17 @@ describe('parseCliArgs', () => {
     expect(parseCliArgs(['--json']).json).toBe(true);
   });
 
+  it('rejects --summary together with --json instead of silently picking one', () => {
+    try {
+      parseCliArgs(['--summary', '--json']);
+      expect.unreachable();
+    } catch (error) {
+      expect(error).toBeInstanceOf(DepboardError);
+      expect((error as DepboardError).code).toBe('INVALID_USAGE');
+      expect((error as DepboardError).message).toContain('--summary and --json');
+    }
+  });
+
   it('parses flags', () => {
     const options = parseCliArgs(['--port', '4319', '--no-open', '-y', '--depth', '3', '--debug']);
     expect(options).toMatchObject({ port: 4319, open: false, yes: true, depth: 3, debug: true });
