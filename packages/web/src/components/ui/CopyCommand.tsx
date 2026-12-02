@@ -1,17 +1,32 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { t } from '../../lib/i18n.js';
+
+/** How long "Copied" stays visible after a successful copy. */
+export const COPIED_FEEDBACK_MS = 1500;
 
 /** A button that copies `command` to the clipboard and says so for a moment. */
 export function CopyButton({ command, className }: { command: string; className?: string }) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // A pending reset must not fire after the button is gone (e.g. the drawer closed).
+  useEffect(
+    () => () => {
+      if (timer.current !== null) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   const copy = () => {
     void navigator.clipboard.writeText(command).then(
       () => {
         setCopied(true);
-        setTimeout(() => {
+        // Copying again restarts the countdown instead of cutting the new "Copied" short.
+        if (timer.current !== null) clearTimeout(timer.current);
+        timer.current = setTimeout(() => {
+          timer.current = null;
           setCopied(false);
-        }, 1500);
+        }, COPIED_FEEDBACK_MS);
       },
       () => {
         // Clipboard blocked: the command is still visible and selectable.
