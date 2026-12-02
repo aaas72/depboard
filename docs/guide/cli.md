@@ -49,7 +49,8 @@ npx depboard ~/projects --port 4400   # a fixed port
 
 `--summary` scans, prints the findings, and exits without starting a server. `--json` prints the
 same scan as structured JSON (`schemaVersion: 1`) on **stdout**, keeping any warnings on **stderr**
-so pipes like `jq` always receive valid JSON:
+so pipes like `jq` always receive valid JSON. Use one or the other: passing both is a usage error
+(exit code `2`).
 
 ```bash
 npx depboard ~/projects --summary

@@ -78,6 +78,12 @@ export function parseCliArgs(argv: readonly string[]): CliOptions {
   }
 
   const { values, positionals } = parsed;
+  // Both print to stdout and exit; mixed output would be neither readable nor valid JSON.
+  if (values.summary && values.json) {
+    throw new DepboardError('INVALID_USAGE', '--summary and --json cannot be used together.', {
+      hint: 'Use --json for scripts and CI, or --summary to read the findings yourself.',
+    });
+  }
   return {
     paths: positionals,
     port: parsePositiveInt('port', values.port, 65535),
